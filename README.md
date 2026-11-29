@@ -2,6 +2,10 @@
 # PitchPuffin
 PitchPuffin - AI Proposal Generator that turns ideas into winning client proposals in minutes. Built by WhiskingMonkey.
 
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-black?logo=github)](https://github.com/aarshichanda/pitchpuffin-a-proposal-support-app)
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?logo=vercel)](https://pitchpuffin.vercel.app/dashboard)
+
 
 **Turn project details into a polished proposal workflow.**
 
