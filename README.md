@@ -1,167 +1,168 @@
-# pitchpuffin-private
-Pitchpuffin PDF making proposal handling site
-PitchPuffin
 
-PitchPuffin helps freelancers and agencies create and send professional proposal PDFs to their clients.
+# PitchPuffin
+PitchPuffin - AI Proposal Generator that turns ideas into winning client proposals in minutes. Built by WhiskingMonkey.
 
-A user submits a proposal request. The request appears in the Admin panel. Admin uploads a proposal PDF and sends it to the user by email. The user can also track the request status from the Dashboard.
 
-Features
+**Turn project details into a polished proposal workflow.**
 
-User signup and login
-Proposal request form with two attachment sections:
-Own business documents
-Client business documents
-Client Dashboard with request status and revisions
-Admin panel with:
-All requests, Pending, Sent, Delivered filters
-Delete request
-Move request to Delivered
-Download attached files
-Send Proposal PDF by email
-Real PayU checkout (test mode)
-Proposal PDF email to the user
+PitchPuffin gives freelancers and agencies one place to request, prepare, send, and track client proposals. Clients submit a brief and supporting documents; your team uploads a finished PDF and sends it directly to the client. Both sides can follow progress from their own dashboard.
 
-Tech Stack
+## What you can do
 
-Frontend: React + Vite
-Backend: Node.js + Express
-Database: PostgreSQL
-Email: Nodemailer + Gmail
-Payment: PayU
+### For clients
 
-Project Structure
+- Create an account and sign in
+- Submit a proposal request with separate uploads for your business and your client’s business
+- Check request progress from your dashboard
+- Review revision updates
+- Pay securely through PayU test checkout
 
+### For administrators
+
+- Review requests in one workspace
+- Filter by **All**, **Pending**, **Sent**, or **Delivered**
+- Download the documents attached to a request
+- Upload and email a proposal PDF to the client
+- Move completed requests to **Delivered** or delete a request
+
+## How the workflow works
+
+1. A client signs up and submits a proposal request.
+2. The request appears in the admin panel with its supporting documents.
+3. An administrator prepares the proposal, uploads the PDF, and sends it by email.
+4. The client receives the proposal and sees the request marked **Sent**.
+5. Once delivery is confirmed, the administrator marks the request **Delivered**.
+6. The client can complete payment through PayU test checkout.
+
+## Built with
+
+| Area | Technology |
+| --- | --- |
+| Web app | React and Vite |
+| API | Node.js and Express |
+| Data | PostgreSQL |
+| Proposal email | Nodemailer and Gmail |
+| Checkout | PayU |
+
+## Project layout
+
+```text
 pitchpuffin/
-  backend/
-    server.js
-    .env
-    package.json
-  frontend/
-    src/
-      pages/
-        Home.jsx
-        Dashboard.jsx
-        Admin.jsx
-        RequestProposal.jsx
-        Payment.jsx
-      App.jsx
-      App.css
-    package.json
+├── backend/
+│   ├── server.js
+│   ├── package.json
+│   └── .env                 # local secrets; do not commit
+└── frontend/
+    ├── src/
+    │   ├── pages/
+    │   │   ├── Home.jsx
+    │   │   ├── Dashboard.jsx
+    │   │   ├── Admin.jsx
+    │   │   ├── RequestProposal.jsx
+    │   │   └── Payment.jsx
+    │   ├── App.jsx
+    │   └── App.css
+    └── package.json
+```
 
-Prerequisites
+## Requirements
 
-Node.js 18 or above
-PostgreSQL
-A Gmail account with App Password enabled
+- Node.js 18 or newer
+- PostgreSQL
+- A Gmail account with 2-Step Verification and an App Password
+- PayU test credentials
 
-Setup
+## Run locally
 
-1. Clone the repository
+### 1. Get the source
 
-git clone <your-repo-url>
+```bash
+git clone (https://github.com/aarshichanda/pitchpuffin)
 cd pitchpuffin
+```
 
-2. Backend setup
+### 2. Configure and start the API
 
+```bash
 cd backend
 npm install
+```
 
-Create a .env file inside the backend folder:
+Create `backend/.env` and add your local credentials:
 
+```ini
 DATABASE_URL=postgres://postgres:yourpassword@localhost:5432/pitchpuffin
-JWT_SECRET=your-secret-key
+JWT_SECRET=replace-with-a-long-random-secret
 EMAIL_USER=your-email@gmail.com
 EMAIL_PASS=your-16-digit-gmail-app-password
-PAYU_KEY=your-payu-key
-PAYU_SALT=your-payu-salt
+PAYU_KEY=your-payu-test-key
+PAYU_SALT=your-payu-test-salt
+```
 
-Note: EMAIL_PASS must be a Gmail App Password, not your normal Gmail password. Create it from Google Account > Security > App Passwords.
+Make sure the `pitchpuffin` PostgreSQL database exists, then run:
 
-Start the backend:
-
+```bash
 npm start
+```
 
-Backend will run on:
+The API runs at <http://localhost:5000>. On startup, it should report that the server is running and the tables are ready.
 
-http://localhost:5000
+### 3. Start the web app
 
-You should see:
+In a second terminal:
 
-Server running on 5000
-Tables ready
-
-3. Frontend setup
-
-Open a new terminal:
-
+```bash
 cd frontend
 npm install
 npm run dev
+```
 
-Frontend will run on:
+Open <http://localhost:5173>.
 
-http://localhost:5173
+## Email setup
 
-How It Works
+Proposal PDFs are sent from the Gmail address configured in `EMAIL_USER`. Use a Google App Password for `EMAIL_PASS`; your normal Gmail password will not work. If a message is not in the recipient’s inbox, check the sender’s Sent folder and the recipient’s Spam or Junk folder.
 
-User signs up and logs in.
-User fills the Request Proposal form and uploads documents.
-Request appears in the Admin panel.
-Admin reviews the request and uploads the proposal PDF.
-Admin clicks Send PDF. The PDF is emailed to the user.
-User sees the status change to SENT in the Dashboard.
-Admin moves the request to Delivered after confirmation.
-User can pay using PayU checkout.
+Request-received and password-reset emails are currently disabled.
 
-Email Notes
+## Admin access
 
-Proposal PDF email is sent from the email in EMAIL_USER.
-Request Received confirmation email is disabled.
-Forgot Password email is disabled.
-If email shows as sent but does not arrive in Inbox, check:
-Sender Gmail Sent folder
-Receiver Spam / Junk folder
-Wait 1-2 minutes, Gmail can be slow
+Sign in with an account that has administrator access, then open the Admin page. Use the status filters to find requests and manage their progress.
 
-Admin Access
+## Keep credentials private
 
-Open the Admin page after login with an admin account. Use the sidebar to filter:
+Add a `.gitignore` file at the repository root:
 
-All Requests
-Pending
-Sent
-Delivered
-
-Git Push Steps
-
-First time push
-
-cd pitchpuffin
-git init
-git add .
-git commit -m "PitchPuffin initial commit"
-git branch -M main
-git remote add origin <your-repo-url>
-git push -u origin main
-
-Later updates
-
-git add .
-git commit -m "Describe your change"
-git push
-
-Do not push .env file. Make sure .env is in .gitignore.
-
-.gitignore
-
-Create a .gitignore file in the project root:
-
+```gitignore
 node_modules/
 .env
 dist/
+```
 
-License
+Never commit real database passwords, JWT secrets, email App Passwords, or PayU salts. If one is exposed, replace it.
 
-This project is for personal and commercial use by the PitchPuffin owner.
+## Push to your repository
+
+For the first push:
+
+```bash
+git init
+git add .
+git commit -m "Add PitchPuffin"
+git branch -M main
+git remote add origin (https://github.com/aarshichanda/pitchpuffin)
+git push -u origin main
+```
+
+For later changes:
+
+```bash
+git add .
+git commit -m "Describe the change"
+git push
+```
+
+## License
+
+For personal and commercial use by the PitchPuffin owner.
 
