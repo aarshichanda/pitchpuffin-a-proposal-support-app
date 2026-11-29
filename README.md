@@ -3,7 +3,7 @@
 **Professional proposals, without the struggle.**
 
 [![GitHub Repository](https://img.shields.io/badge/GitHub-View%20Repository-181717?logo=github&logoColor=white)](https://github.com/aarshichanda/pitchpuffin-a-proposal-support-app)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20PitchPuffin-00C7B7?logo=vercel&logoColor=white)]([https://pitchpuffin.vercel.app/])
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20PitchPuffin-00C7B7?logo=vercel&logoColor=white)](https://pitchpuffin.vercel.app/)
 
 
 PitchPuffin is a request-based proposal service for agencies and
