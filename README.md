@@ -27,13 +27,7 @@ and send.
 6.  The freelancer receives the PDF by email and forwards it to their
     client.
 
-## Understanding the Two Timelines
 
-PitchPuffin uses two separate timeline fields for different purposes.
-
-  -----------------------------------------------------------------------
-  Field                   Who sees it?            Meaning
-  ----------------------- ----------------------- -----------------------
   **When do you need the  PitchPuffin team only   The deadline for
   proposal?**                                     delivering the proposal
                                                   to the freelancer. This
