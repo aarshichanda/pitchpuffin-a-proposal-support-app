@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/pitchpuffin-mascot.png" width="112" alt="PitchPuffin mascot" />
+<img src="./pitchpuffin-mascot.png" alt="PitchPuffin mascot" width="180">
 
 # PitchPuffin
 
@@ -18,13 +18,9 @@ Turn project details into structured client proposals and downloadable PDF docum
 
 ## A look inside PitchPuffin
 
-PitchPuffin helps freelancers move from a project brief to a polished proposal without building every document from scratch.
+The landing page introduces the application, its proposal-generation workflow and available plans.
 
-<p align="center">
-  <img src="./assets/pitchpuffin-home.webp" width="100%" alt="PitchPuffin landing page" />
-</p>
-
-<p align="center"><em>The public landing page introduces the proposal-generation workflow and product plans.</em></p>
+![PitchPuffin landing page](./pitchpuffin-home.webp)
 
 ---
 
@@ -64,15 +60,13 @@ PitchPuffin creates a PDF proposal and saves the request against the signed-in u
 
 ---
 
-## The user dashboard
+## User dashboard
 
-The dashboard gives users a single place to monitor proposal activity and access their work.
+The dashboard provides an overview of proposal activity and quick access to the application's main features.
 
-<p align="center">
-  <img src="./assets/pitchpuffin-dashboard.webp" width="100%" alt="PitchPuffin user dashboard with personal email address blurred" />
-</p>
+![PitchPuffin user dashboard with personal email address blurred](./pitchpuffin-dashboard.webp)
 
-The dashboard includes:
+Dashboard includes:
 
 - Total proposal count
 - Generating, generated and failed status counts
