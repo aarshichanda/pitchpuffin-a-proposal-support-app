@@ -1,404 +1,224 @@
+<div align="center">
+
+<img src="assets/pitchpuffin-mascot.png" width="112" alt="PitchPuffin mascot" />
+
 # PitchPuffin
 
-**Professional proposals, without the struggle.**
+### Your next client deserves a better proposal.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20PitchPuffin-000000?logo=vercel&logoColor=white)](https://pitchpuffin.vercel.app/)
+An AI-powered proposal generator for freelancers and independent service providers.
+Turn project details into structured client proposals and downloadable PDF documents.
 
-PitchPuffin is an AI-powered proposal generator built for freelancers, consultants and agencies. Enter project and client details, upload supporting documents, and generate a professional, client-ready PDF proposal in minutes.
+[![Live application](https://img.shields.io/badge/Live%20Application-Open%20PitchPuffin-FF705B?style=for-the-badge&logo=vercel&logoColor=white)](https://pitchpuffin.vercel.app/)
+[![Built by WhiskingMonkey](https://img.shields.io/badge/Built%20by-WhiskingMonkey-17243A?style=for-the-badge)](https://whiskingmonkey.com/)
 
-**Enter details. Generate. Download and send.**
-
-- **Live application:** https://pitchpuffin.vercel.app/
-- **Contact:** hello@whiskingmonkey.com
-- **Built by:** WhiskingMonkey
+</div>
 
 ---
 
-## Table of Contents
+## A look inside PitchPuffin
 
-1. [Overview](#overview)
-2. [How It Works](#how-it-works)
-3. [Features](#features)
-4. [Pricing](#pricing)
-5. [Technology Stack](#technology-stack)
-6. [Integrations](#integrations)
-7. [Project Structure](#project-structure)
-8. [Getting Started](#getting-started)
-9. [API Reference](#api-reference)
-10. [Database](#database)
-11. [Deployment](#deployment)
-12. [Security Considerations](#security-considerations)
-13. [License](#license)
+PitchPuffin helps freelancers move from a project brief to a polished proposal without building every document from scratch.
+
+<p align="center">
+  <img src="assets/pitchpuffin-home.webp" width="100%" alt="PitchPuffin landing page" />
+</p>
+
+<p align="center"><em>The public landing page introduces the proposal-generation workflow and product plans.</em></p>
 
 ---
 
-## Overview
+## How it works
 
-Creating professional proposals can be time-consuming. Freelancers and agencies often need to interpret client briefs, organise service information, determine project scope and pricing, and prepare a polished document before they can even begin a client engagement.
+PitchPuffin follows a simple journey: provide the project context, generate a proposal, and manage the resulting document from your account.
 
-PitchPuffin simplifies this process by using AI to transform project information and supporting documents into structured, professional proposals.
+```mermaid
+flowchart TD
+    A([Create an account / Sign in]) --> B[Open the proposal form]
+    B --> C[Enter sender, client and project details]
+    C --> D[Choose proposal size, tone and visual theme]
+    D --> E[Optionally attach business and client documents]
+    E --> F[Submit proposal request]
+    F --> G[Backend sends context to Gemini]
+    G --> H[Proposal content is generated]
+    H --> I[PDF document is created]
+    I --> J[Proposal is saved to the account]
+    J --> K[Access, download or manage it in the dashboard]
+```
 
-The platform supports document uploads, proposal customisation, PDF generation, account-based generation credits and a dashboard for managing previously generated proposals.
+### 1. Add the project context
 
-## How It Works
+Provide the sender and client details, project title, requirements, budget and timeline. You can also select the proposal size, writing tone and document theme.
 
-1. A freelancer or agency creates an account and logs in.
-2. The user selects a subscription or one-time plan.
-3. Payment is processed through Paddle.
-4. Proposal generation credits are added to the user's account.
-5. The user opens **Generate a New Proposal** and enters project details, client name, budget and timeline.
-6. Supporting documents can be uploaded, including the client's brief and the freelancer's or agency's service information or price list.
-7. PitchPuffin uses Google Gemini to generate the proposal.
-8. The generated PDF becomes available in the user's dashboard and is also sent by email.
-9. The user downloads the proposal and forwards it to the client.
+### 2. Add supporting documents
 
-### Important Field Distinction
+Attach relevant business documents and client-provided files to give the generator more context. The application accepts PDF, image and text files in its proposal workflow.
 
-| Field | Meaning |
+### 3. Generate the proposal
+
+The backend prepares the supplied information and uses the Gemini API to generate a structured proposal. The prompt is designed to avoid inventing project details, prices, dates or claims that were not supplied.
+
+### 4. Get the PDF and manage it
+
+PitchPuffin creates a PDF proposal and saves the request against the signed-in user's account. Users can access their proposal history and download generated documents from the dashboard.
+
+---
+
+## The user dashboard
+
+The dashboard gives users a single place to monitor proposal activity and access their work.
+
+<p align="center">
+  <img src="assets/pitchpuffin-dashboard.webp" width="100%" alt="PitchPuffin user dashboard with personal email address blurred" />
+</p>
+
+The dashboard includes:
+
+- Total proposal count
+- Generating, generated and failed status counts
+- Quick access to create a new proposal
+- Links to proposal history and plan information
+- Account settings
+
+---
+
+## What is included
+
+| Area | Capabilities |
 |---|---|
-| When do you need the proposal? | The deadline by which the freelancer needs the proposal. This date does not appear in the client-facing proposal. |
-| Project Timeline | The estimated time required to complete the project, written from the agency's perspective and shown in the proposal. |
-
-These fields serve different purposes and must not be treated as interchangeable.
-
----
-
-## Features
-
-### 1. AI-Powered Proposal Generation
-
-- Generates professional, client-ready proposal content using Google Gemini.
-- Accepts project details, client name, budget and project timeline.
-- Supports document uploads in PDF, PNG, JPG and TXT formats.
-- Supports files up to 5 MB per upload.
-- Processes client documents and sender documents separately to maintain the correct source of scope and pricing information.
-- Offers proposal size, theme and tone customisation.
-- Generates downloadable PDF proposals.
-- Supports regeneration of existing proposals.
-- Delivers generated proposal PDFs through email.
-
-### 2. User Accounts and Dashboard
-
-- User registration and login.
-- JWT-based authentication.
-- Password hashing using bcrypt.
-- Forgot-password and email-based password-reset workflow.
-- Dashboard displaying previously submitted proposal requests.
-- View and download generated proposals.
-- Regenerate existing proposals.
-- Delete proposals.
-- Proposal status tracking:
-  - `GENERATING`
-  - `GENERATED`
-  - `FAILED`
-- Plan and pricing information within the dashboard.
-- INR and USD currency selection.
-- Review option for generated proposals.
-
-### 3. Website and User Experience
-
-- Responsive marketing homepage.
-- INR/USD pricing toggle.
-- Public sample proposal page.
-- Mobile-responsive navigation.
-- Privacy Policy, Terms of Service and Refund Policy pages.
-- Penguin mascot favicon.
-
-### 4. Payment and Credit Management
-
-- Paddle checkout integration.
-- Separate INR and USD prices for each plan.
-- One-time Starter plan.
-- Monthly Pro and Agency subscriptions.
-- Generation credits associated with the logged-in user account.
-- Online activation of access and credits after successful payment.
+| Account access | Sign-up, login, password recovery and reset |
+| Proposal creation | Client details, project brief, budget and timeline |
+| Personalisation | Proposal size, tone and visual theme options |
+| Supporting files | Upload sender and client documents |
+| AI generation | Gemini-powered proposal content generation |
+| PDF output | Generate and download proposal PDFs |
+| Proposal management | View proposal history, regenerate and delete own requests |
+| Payments | Plan selection and Paddle payment webhook handling |
+| Email | Transactional email and proposal delivery workflows |
+| Administration | Review proposal requests and manage request status |
 
 ---
 
-## Pricing
+## User and admin workflows
 
-| Plan | India | International | Included |
-|---|---:|---:|---|
-| Starter | ₹499 one-time | $6 one-time | 1 generation credit |
-| Monthly Pro | ₹1,999/month | $24/month | 10 generation credits every month |
-| Agency | ₹4,999/month | $59/month | Unlimited generation credits |
+```mermaid
+flowchart LR
+    subgraph User[Freelancer]
+      U1[Sign in] --> U2[Submit proposal brief]
+      U2 --> U3[Upload supporting files]
+      U3 --> U4[Receive generated PDF]
+      U4 --> U5[Manage proposals]
+    end
 
-PitchPuffin is a digital software product. Users purchase access to proposal-generation functionality through a one-time payment or subscription.
+    subgraph System[PitchPuffin services]
+      S1[Express API] --> S2[(PostgreSQL)]
+      S1 --> S3[Gemini API]
+      S1 --> S4[PDF generation]
+      S1 --> S5[Cloudinary]
+      S1 --> S6[Email service]
+      S1 --> S7[Paddle webhook]
+    end
 
-**Client project fees are separate from PitchPuffin charges.**
+    subgraph Admin[Admin]
+      A1[Review requests] --> A2[Update request status]
+    end
 
-Freelancers and agencies independently determine and collect their project fees from their clients.
+    U2 --> S1
+    U3 --> S5
+    S3 --> S4
+    S4 --> U4
+    S2 --> U5
+    S1 --> A1
+```
 
-For example, a freelancer may charge a client ₹15,000 for a project, with 50% payable in advance and 50% on delivery. PitchPuffin earns only the applicable proposal fee or subscription fee.
-
----
-
-## Technology Stack
-
-| Area | Technology |
-|---|---|
-| Frontend | React, Vite, React Router |
-| Backend | Node.js, Express |
-| Database | PostgreSQL (Neon) |
-| AI Generation | Google Gemini |
-| Authentication | JWT, bcrypt |
-| Payments | Paddle |
-| Email | Nodemailer, Titan Email SMTP |
-| File Handling | Document upload and PDF generation |
-| Frontend Deployment | Vercel |
-| Backend Deployment | Render |
-
----
-
-## Integrations
-
-### Google Gemini
-
-Google Gemini powers AI proposal generation.
-
-The generation process uses:
-- Project information entered by the user.
-- Client-provided supporting documents.
-- Freelancer or agency service information.
-- Proposal customisation preferences.
-
-Client documents and sender documents are processed separately to ensure the generated proposal uses the appropriate information for project requirements, scope and pricing.
-
-### Paddle Payments
-
-Paddle manages checkout and subscription billing.
-
-The integration supports:
-- INR and USD pricing.
-- Separate prices for each plan and currency.
-- One-time and recurring payments.
-- Association of the selected plan and currency with the logged-in user.
-- Account-based generation credit allocation.
-
-### Email Delivery
-
-Email functionality uses Nodemailer with Titan Email SMTP.
-
-Email workflows include:
-- Account-related emails.
-- Password-reset emails.
-- Delivery of generated proposal PDFs.
+The admin interface provides a separate view for reviewing proposal requests and updating their statuses. The repository also contains admin-side file handling and proposal-management functionality.
 
 ---
 
-## Project Structure
+## Technology and integrations
+
+<div align="center">
+
+![React](https://img.shields.io/badge/React-19-20232A?style=flat&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=flat&logo=vite&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-ESM-339933?style=flat&logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5-000000?style=flat&logo=express&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=flat&logo=postgresql&logoColor=white)
+
+</div>
+
+| Layer | Technology / Service | Purpose |
+|---|---|---|
+| Frontend | React 19, Vite, React Router | User interface and client-side routing |
+| Backend | Node.js, Express 5 | REST API and application logic |
+| Database | PostgreSQL (`pg`) | Users, proposal requests and payment records |
+| Authentication | JSON Web Tokens, bcryptjs | Authenticated access and password hashing |
+| AI | Google Gemini API | Proposal content generation |
+| PDF | PDFKit | Proposal document creation |
+| File storage | Cloudinary, Multer | Upload handling and cloud file storage |
+| Payments | Paddle webhook integration | Payment event handling |
+| Email | Nodemailer | Email delivery |
+| Deployment configuration | Vercel configuration files | Frontend/API deployment routing |
+
+---
+
+## Application structure
 
 ```text
-PitchPuffin/
+pitchpuffin/
+├── api/
+│   └── send-email.js
+├── backend/
+│   ├── package.json
+│   └── server.js
 ├── frontend/
+│   ├── public/
 │   ├── src/
+│   │   ├── assets/
 │   │   ├── pages/
-│   │   │   ├── Home.jsx
-│   │   │   ├── Login.jsx
-│   │   │   ├── Signup.jsx
+│   │   │   ├── Admin.jsx
 │   │   │   ├── Dashboard.jsx
+│   │   │   ├── Home.jsx
 │   │   │   ├── RequestProposal.jsx
 │   │   │   ├── Pricing.jsx
 │   │   │   ├── Payment.jsx
-│   │   │   ├── SampleProposal.jsx
-│   │   │   ├── ReviewBox.jsx
-│   │   │   ├── PrivacyPolicy.jsx
-│   │   │   ├── Terms.jsx
-│   │   │   └── RefundPolicy.jsx
-│   │   ├── assets/
-│   │   │   ├── penguin.png
-│   │   │   └── favicon.png
+│   │   │   └── ...
 │   │   ├── App.jsx
-│   │   └── index.html
-│   └── package.json
-│
-├── backend/
-│   ├── server.js
-│   ├── .env
-│   └── package.json
-│
+│   │   └── main.jsx
+│   ├── package.json
+│   └── vite.config.js
+├── vercel.json
 └── README.md
 ```
 
 ---
 
-## Getting Started
+## Product plans
 
-### Prerequisites
-
-Ensure the following are available:
-
-- Node.js and npm.
-- A Neon PostgreSQL database.
-- A Google Gemini API key.
-- A Paddle account with live prices configured for each plan and currency.
-- Titan Email SMTP credentials.
-
-### 1. Set Up the Backend
-
-```bash
-cd backend
-npm install
-```
-
-Create a `.env` file inside the `backend` directory:
-
-```env
-DATABASE_URL=your_neon_postgres_url
-JWT_SECRET=your_jwt_secret
-GEMINI_API_KEY=your_gemini_api_key
-
-EMAIL_HOST=smtp.titan.com
-EMAIL_USER=your_titan_email
-EMAIL_PASS=your_titan_app_password
-
-PORT=5000
-```
-
-Start the backend:
-
-```bash
-node server.js
-```
-
-The backend runs locally at:
-
-```text
-http://localhost:5000
-```
-
-### 2. Set Up the Frontend
-
-Open a separate terminal:
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Create a `.env` file inside the `frontend` directory:
-
-```env
-VITE_API_URL=http://localhost:5000
-VITE_PADDLE_CLIENT_TOKEN=your_paddle_client_token
-
-VITE_PADDLE_PITCHPUFFIN_SINGLE_PRICE_499=your_price_id
-VITE_PADDLE_PITCHPUFFIN_SINGLE_PRICE_6=your_price_id
-
-VITE_PADDLE_PITCHPUFFIN_PRO_PRICE_1999=your_price_id
-VITE_PADDLE_PITCHPUFFIN_PRO_PRICE_24=your_price_id
-
-VITE_PADDLE_PITCHPUFFIN_AGENCY_PRICE_4999=your_price_id
-VITE_PADDLE_PITCHPUFFIN_AGENCY_PRICE_59=your_price_id
-```
-
-The Vite development server runs locally at:
-
-```text
-http://localhost:5173
-```
-
-**Important:** Never commit real `.env` files or expose API keys, passwords, database credentials or payment secrets.
+PitchPuffin includes a plans and pricing experience with monthly proposal-generation allowances and downloadable PDF output. Current plan prices and allowances are displayed on the [live pricing page](https://pitchpuffin.vercel.app/pricing).
 
 ---
 
-## API Reference
+## Project status
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/signup` | Create a user account |
-| POST | `/api/login` | Authenticate a user |
-| POST | `/api/forgot-password` | Send a password-reset email |
-| POST | `/api/reset-password` | Reset the account password |
-| POST | `/api/request-proposal` | Submit proposal details and generate a proposal |
-| GET | `/api/my-requests` | Retrieve the logged-in user's proposals |
-| GET | `/api/my-requests/:id/pdf` | Download a generated proposal PDF |
-| POST | `/api/my-requests/:id/regenerate` | Regenerate an existing proposal |
-| DELETE | `/api/my-requests/:id` | Delete a proposal |
+PitchPuffin is deployed and has an implemented frontend and backend. The repository includes the core proposal-generation workflow, account access, dashboard, PDF generation, file uploads, payment-event handling and administrative screens.
+
+This README describes the implementation represented in the supplied project source. It does not claim independent production security, load or end-to-end testing.
 
 ---
 
-## Database
+## About PitchPuffin
 
-PitchPuffin uses PostgreSQL hosted on Neon.
+PitchPuffin is a product by **WhiskingMonkey**. It is built to help freelancers and independent professionals spend less time formatting proposals and more time moving client conversations forward.
 
-### Users
+<div align="center">
 
-The `users` table stores account information, including:
+**PitchPuffin — Make your next proposal count.**
 
-- User ID.
-- Name.
-- Email address.
-- Hashed password.
-- Subscription plan.
-- Generation credits.
+[Website](https://pitchpuffin.vercel.app/) · [WhiskingMonkey](https://whiskingmonkey.com/) · [Contact](mailto:hello@whiskingmonkey.com)
 
-### Proposal Requests
+<sub>This repository provides a public overview of PitchPuffin. Application source code and deployment configuration are maintained separately where applicable.</sub>
 
-The `proposal_requests` table stores proposal-related information, including:
+<sub>© PitchPuffin. All rights reserved.</sub>
 
-- Request ID.
-- User association.
-- Client name.
-- Project title.
-- Project details.
-- Budget.
-- Project timeline.
-- Proposal size.
-- Theme.
-- Tone.
-- Generation status.
-- Request date.
-
-### Proposal Statuses
-
-| Status | Meaning |
-|---|---|
-| `GENERATING` | Proposal generation is in progress. |
-| `GENERATED` | The proposal PDF has been generated and is ready. |
-| `FAILED` | Proposal generation failed. The user can attempt regeneration. |
-
----
-
-## Deployment
-
-PitchPuffin uses the following deployment architecture:
-
-| Component | Platform |
-|---|---|
-| Frontend | Vercel |
-| Backend | Render |
-| Database | Neon PostgreSQL |
-
-### Deployment Configuration
-
-1. Configure backend environment variables in Render.
-2. Set the production API URL in the frontend's Vercel environment variables.
-3. Configure Paddle client tokens and price IDs in Vercel.
-4. Ensure the backend has the correct Neon database connection.
-5. Configure Titan Email SMTP credentials securely.
-6. Verify the deployed frontend and backend communicate correctly.
-
-All credentials and sensitive configuration values must remain in environment variables.
-
----
-
-## Security Considerations
-
-- Passwords are hashed using bcrypt.
-- JWT authentication protects authenticated user workflows.
-- Database credentials and API keys are stored in environment variables.
-- Uploaded documents should be validated by file type and size.
-- User proposal records must remain associated with the correct authenticated account.
-- Payment and credit allocation must be tied to verified payment events.
-
----
-
-## License
-
-**All rights reserved. PitchPuffin.**
-
-The source code is maintained in a private repository. This repository contains the public product overview and documentation.
-
-Built by **[WhiskingMonkey](https://whiskingmonkey.com/)**.
+</div>
