@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/pitchpuffin-mascot.png" width="112" alt="PitchPuffin mascot" />
+<img src="https://raw.githubusercontent.com/aarshichanda/pitchpuffin-a-proposal-support-app/main/assets/pitchpuffin-mascot.png" width="112" alt="PitchPuffin mascot" />
 
 # PitchPuffin
 
@@ -21,7 +21,7 @@ Turn project details into structured client proposals and downloadable PDF docum
 PitchPuffin helps freelancers move from a project brief to a polished proposal without building every document from scratch.
 
 <p align="center">
-  <img src="assets/pitchpuffin-home.webp" width="100%" alt="PitchPuffin landing page" />
+  <img src="https://raw.githubusercontent.com/aarshichanda/pitchpuffin-a-proposal-support-app/main/assets/pitchpuffin-home.webp" width="100%" alt="PitchPuffin landing page" />
 </p>
 
 <p align="center"><em>The public landing page introduces the proposal-generation workflow and product plans.</em></p>
@@ -69,7 +69,7 @@ PitchPuffin creates a PDF proposal and saves the request against the signed-in u
 The dashboard gives users a single place to monitor proposal activity and access their work.
 
 <p align="center">
-  <img src="assets/pitchpuffin-dashboard.webp" width="100%" alt="PitchPuffin user dashboard with personal email address blurred" />
+  <img src="https://raw.githubusercontent.com/aarshichanda/pitchpuffin-a-proposal-support-app/main/assets/pitchpuffin-dashboard.webp" width="100%" alt="PitchPuffin user dashboard with personal email address blurred" />
 </p>
 
 The dashboard includes:
