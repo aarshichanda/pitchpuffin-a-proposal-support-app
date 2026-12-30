@@ -15,6 +15,18 @@ Turn project details into structured client proposals and downloadable PDF docum
 </div>
 
 ---
+## Table of Contents
+
+1. [A Look Inside PitchPuffin](#a-look-inside-pitchpuffin)
+2. [How It Works](#how-it-works)
+3. [The User Dashboard](#the-user-dashboard)
+4. [What Is Included](#what-is-included)
+5. [User and Admin Workflows](#user-and-admin-workflows)
+6. [Technology and Integrations](#technology-and-integrations)
+7. [Application Structure](#application-structure)
+8. [Product Plans](#product-plans)
+9. [Project Status](#project-status)
+10. [About PitchPuffin](#about-pitchpuffin)
 
 ## A look inside PitchPuffin
 
